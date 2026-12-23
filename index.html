@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SIDEOUT">
+  <meta name="description" content="SIDEOUT — přehledný pracovní prostor pro volejbalové trenéry. Sestava, taktika, zápasy, statistiky a tréninky.">
+  <title>SIDEOUT — trenérský workspace</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="SIDEOUT – přehled">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>SIDEOUT</strong><small>COACHING SUITE</small></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Hlavní navigace">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span><span>Přehled</span><kbd>01</kbd></button>
+        <button class="nav-link" data-view="tactics"><span class="nav-icon">⌗</span><span>Taktická tabule</span><kbd>02</kbd></button>
+        <button class="nav-link" data-view="team"><span class="nav-icon">♙</span><span>Tým a hráči</span><kbd>03</kbd></button>
+        <button class="nav-link" data-view="matches"><span class="nav-icon">▤</span><span>Zápasy</span><kbd>04</kbd></button>
+        <button class="nav-link" data-view="training"><span class="nav-icon">◷</span><span>Tréninky</span><kbd>05</kbd></button>
+        <button class="nav-link" data-view="analytics"><span class="nav-icon">⌁</span><span>Analýza</span><kbd>06</kbd></button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="club-panel">
+        <div class="club-avatar">VK</div>
+        <div class="club-info"><strong id="sidebar-team-name">VK Orion Praha</strong><small>Sezóna 2026 / 27</small></div>
+        <button class="icon-button club-menu" data-action="team-settings" aria-label="Nastavení týmu">···</button>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> Všechna data jsou uložena v tomto zařízení</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><strong>SIDEOUT</strong></div>
+        <button class="mobile-menu icon-button" data-action="toggle-menu" aria-label="Otevřít navigaci">☰</button>
+        <div class="breadcrumb"><span>WORKSPACE</span><i>/</i><strong id="breadcrumb-current">Přehled</strong></div>
+        <div class="topbar-actions">
+          <div class="season-pill"><span class="season-dot"></span> SEZÓNA 2026/27</div>
+          <button class="icon-button" data-action="import" title="Importovat zálohu" aria-label="Importovat zálohu">⇧</button>
+          <button class="icon-button" data-action="export" title="Exportovat data" aria-label="Exportovat data">⇩</button>
+          <button class="avatar-button" title="Trenérský účet">T</button>
+        </div>
+      </header>
+      <section id="view" class="view-container" aria-live="polite"></section>
+      <footer class="app-footer"><span>SIDEOUT <b>·</b> COACHING SUITE</span><span>Navrženo pro práci na hřišti.</span></footer>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <script src="./app.js" defer></script>
+  <script src="./extra.js" defer></script>
+</body>
+</html>
